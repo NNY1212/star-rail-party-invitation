@@ -347,7 +347,7 @@ const PLACEMENT_TYPE_NAMES={bar:'바 의자',sofa:'소파',window:'창가',corne
 const PLACEMENT_PRESETS={hunter:['kafka','blade','silverwolf','sam','danheng'],trio:['kafka','blade','silverwolf'],solo:['phainon','hyacine','aglaea','castorice','robin']};
 const pmCopy=v=>JSON.parse(JSON.stringify(v));
 const pmPoint=(u,i)=>({key:`${u.id}:${i}`,unitId:u.id,index:i,x:u.points[i][0],y:u.points[i][1],action:u.type==='sofa'&&i===2?'소파 앞에 서기':u.action,type:u.type});
-function pmRandom(seed){let n=Number(seed)>>>0;return()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
+function pmRandom(seed){let n=Number(seed)>>>0;const draw=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};draw.state=()=>n;return draw;}
 function pmDraw(rows,rng){const total=rows.reduce((a,r)=>a+r.weight,0),roll=rng()*total;let sum=0;for(const row of rows){row.start=sum;sum+=row.weight;row.end=sum;row.chance=row.weight/total;}return{selected:rows.find(r=>roll<r.end)||rows.at(-1),roll,total};}
 function pmOptions(types,count,placements,blocked){
  const occupied=new Set(placements.map(p=>p.key)),rows=[];
@@ -362,15 +362,26 @@ function pmOptions(types,count,placements,blocked){
  if(types.includes('bar')&&count===2){for(const ids of [['BAR_01','BAR_02'],['BAR_02','BAR_03'],['BAR_04','BAR_05'],['BAR_05','BAR_06']]){const units=ids.map(id=>PLACEMENT_UNITS.find(u=>u.id===id)),slots=units.map(u=>pmPoint(u,0)),reason=ids.some(id=>blocked.includes(id))?'테스트에서 사용 중으로 설정':slots.some(p=>occupied.has(p.key))?'옆자리 중 점유된 의자 있음':null;rows.push({id:ids.join('+'),label:units.map(u=>u.name).join(' + '),type:'bar',slots,eligible:!reason,reason});}}
  return rows;
 }
+function pmKeepPlacement({ids,previous=[],previousIds=[],reason='initial',elapsedMinutes=60,force=false}){
+ const same=ids.length===previousIds.length&&ids.every(id=>previousIds.includes(id));
+ return previous.length>0&&same&&((reason==='reentry'&&elapsedMinutes<60)||reason==='change')&&!force;
+}
+// Continue the previous draw stream for a new decision; inspection/replay never consumes it.
+function beginPlacementRun(options,previousRun=null){
+ const keep=pmKeepPlacement(options);
+ const seed=previousRun&&!keep?(previousRun.nextSeed??previousRun.seed):options.seed;
+ const run=simulatePlacement({...options,seed});
+ if(keep&&previousRun)run.nextSeed=previousRun.nextSeed??previousRun.seed;
+ return run;
+}
 function simulatePlacement({ids,seed=20261220,history=[],blocked=[],previous=[],previousIds=[],reason='initial',elapsedMinutes=60,force=false}={}){
  if(!Array.isArray(ids)||ids.length<1||ids.length>5)throw Error('초대 인원은 1~5명이어야 합니다.');
  const valid=ids.map(id=>CHARACTERS.find(c=>c.id===id));if(valid.some(c=>!c)||new Set(valid.map(c=>c.entity)).size!==ids.length)throw Error('알 수 없는 캐릭터 또는 동일 인물 중복입니다.');
  const rng=pmRandom(seed),frames=[],chosen=[],used=new Set(),newIds=ids.filter(id=>!previousIds.includes(id));
- const same=ids.length===previousIds.length&&ids.every(id=>previousIds.includes(id));
  let placements=[],advanced=true;
  const emit=(phase,title,detail,extra={})=>{frames.push(pmCopy({phase,title,detail,placements,chosen,usedIds:[...used],candidates:[],activeIds:[],activeSpots:[],...extra}));};
  emit('entry','입장 조건 확인',`초대 ${ids.length}명 · 경과 ${elapsedMinutes}분 · 추첨 번호 ${seed}`,{activeIds:ids});
- if(previous.length&&same&&((reason==='reentry'&&elapsedMinutes<60)||reason==='change')&&!force){placements=pmCopy(previous);advanced=false;emit('keep',reason==='change'?'구성 변경 없음 · 기존 배치 유지':'60분 미만 · 기존 배치 유지','추첨하지 않습니다. 조합 최근 이력도 갱신하지 않습니다.');emit('done','기존 배치 복원 완료','초대 구성과 자리를 그대로 유지했습니다.',{validation:{ok:true,unplaced:[],duplicates:[]}});return{frames,placements,chosen:[],advanced,seed,ids:[...ids]};}
+ if(pmKeepPlacement({ids,previous,previousIds,reason,elapsedMinutes,force})){placements=pmCopy(previous);advanced=false;emit('keep',reason==='change'?'구성 변경 없음 · 기존 배치 유지':'60분 미만 · 기존 배치 유지','추첨하지 않습니다. 조합 최근 이력도 갱신하지 않습니다.');emit('done','기존 배치 복원 완료','초대 구성과 자리를 그대로 유지했습니다.',{validation:{ok:true,unplaced:[],duplicates:[]}});return{frames,placements,chosen:[],advanced,seed,nextSeed:rng.state(),ids:[...ids]};}
  const incremental=reason==='change'&&previous.length>0;
  if(incremental){placements=pmCopy(previous.filter(p=>ids.includes(p.id)));const oldGroups=new Map();previous.forEach(p=>{if(p.comboId){const a=oldGroups.get(p.comboId)||[];a.push(p.id);oldGroups.set(p.comboId,a);}});for(const [group,members] of oldGroups){if(members.some(id=>!ids.includes(id)))placements.forEach(p=>{if(p.comboId===group)p.comboId=null;});}emit('entry','기존 인물의 자리 유지',`해제한 인물만 제거하고 ${placements.length}명의 자리를 보존합니다. 새 인물이 포함된 조합만 추가 검토합니다.`,{activeIds:newIds});}
  const baseRows=PLACEMENT_COMBOS.map(c=>{const missing=c.members.filter(id=>!ids.includes(id));const recent=history.slice(-2).some(batch=>batch.includes(c.id));let excluded=missing.length?`구성원 미초대: ${missing.map(id=>getCharacter(id).name).join(', ')}`:incremental&&!c.members.some(id=>newIds.includes(id))?'구성 변경에 포함된 새 인물이 없음':null;return{...c,label:c.name,baseWeight:c.weight,recent,weight:c.weight*(recent?.3:1),eligible:!excluded,reason:excluded};});
@@ -403,7 +414,7 @@ function simulatePlacement({ids,seed=20261220,history=[],blocked=[],previous=[],
  }
  const unplaced=ids.filter(id=>!placements.some(p=>p.id===id)),duplicates=placements.filter((p,i)=>placements.findIndex(q=>q.key===p.key)!==i).map(p=>p.key);
  emit('done',unplaced.length||duplicates.length?'최종 검증 · 배치 불가 항목 있음':'최종 검증 · 배치 완료',`배치 ${placements.length}/${ids.length}명 · 새 조합 ${chosen.length}개 · 자리 중복 ${duplicates.length}건`,{validation:{ok:!unplaced.length&&!duplicates.length,unplaced,duplicates},activeIds:ids});
- return{frames,placements:pmCopy(placements),chosen,advanced,seed,ids:[...ids]};
+ return{frames,placements:pmCopy(placements),chosen,advanced,seed,nextSeed:rng.state(),ids:[...ids]};
 }
 function placementWalkable(x,y,r=11){
  if(x-r<150||x+r>1120||y-r<40||y+r>455)return false;
@@ -417,11 +428,11 @@ function placementWalkable(x,y,r=11){
 function mountPlacement(host,{ids,onEdit,onClose,session={}}){
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const $=s=>host.querySelector(s),name=id=>getCharacter(id).name;
- const s=session;s.config=s.config||[...ids];s.history=s.history||[];s.previous=s.previous||[];s.previousIds=s.previousIds||[];s.clock=s.clock||0;s.lastTime=s.lastTime??-60;s.seed=s.seed||20261220;s.blocked=s.blocked||[];s.player=s.player||{x:230,y:330};s.step=s.step||0;s.showZones=s.showZones??true;
+ const s=session;s.config=s.config||[...ids];s.history=s.history||[];s.previous=s.previous||[];s.previousIds=s.previousIds||[];s.clock=s.clock||0;s.lastTime=s.lastTime??-60;s.seed=s.seed??20261220;s.blocked=s.blocked||[];s.player=s.player||{x:230,y:330};s.step=s.step||0;s.showZones=s.showZones??true;
  if(s.pendingApplyIds){s.config=[...s.pendingApplyIds];delete s.pendingApplyIds;s.pendingRun='change';}
  let timer=null,raf=null,disposed=false,keys=new Set(),lastFrameTime=0,selectedChar=null;
  const phases=[['entry','입장 판정'],['candidates','조합 후보'],['draw','조합 추첨'],['site','자리 확보'],['individual','개별 배치'],['done','최종 검증']];
- function createRun(reason='initial',force=false){stop();s.run=simulatePlacement({ids:s.config,seed:s.seed,history:s.history,blocked:s.blocked,previous:s.previous,previousIds:s.previousIds,reason,elapsedMinutes:Math.max(0,s.clock-s.lastTime),force});s.step=0;s.committed=false;selectedChar=null;render();}
+ function createRun(reason='initial',force=false,explicitSeed=false){stop();s.run=beginPlacementRun({ids:s.config,seed:s.seed,history:s.history,blocked:s.blocked,previous:s.previous,previousIds:s.previousIds,reason,elapsedMinutes:Math.max(0,s.clock-s.lastTime),force},explicitSeed?null:s.run);s.seed=s.run.seed;s.step=0;s.committed=false;selectedChar=null;render();}
  function frame(){return s.run.frames[s.step];}
  function stop(){if(timer)clearInterval(timer);timer=null;}
  function commit(){if(s.step!==s.run.frames.length-1||s.committed)return;s.committed=true;if(s.run.advanced&&frame().validation?.ok){s.previous=JSON.parse(JSON.stringify(s.run.placements));s.previousIds=[...s.config];s.lastTime=s.clock;s.history=[...s.history,[...s.run.chosen]].slice(-2);}}
@@ -445,12 +456,12 @@ function mountPlacement(host,{ids,onEdit,onClose,session={}}){
   else if(a==='close'){stop();onClose();}else if(a==='edit'){stop();onEdit(s.config);}
   else if(a==='preset'){s.config=[...PLACEMENT_PRESETS[b.dataset.preset]];createRun('change');}
   else if(a==='my-config'){s.config=[...ids];createRun('change');}
-  else if(a==='new-draw'){s.seed=(s.seed+1)>>>0;createRun('initial',true);}
+  else if(a==='new-draw'){createRun('initial',true);}
   else if(a==='replay'){s.seed=Number($('#sim-seed').value)>>>0;stop();s.step=0;render();}
   else if(a==='time'){s.clock+=Number(b.dataset.minutes);render();}
   else if(a==='reenter')createRun('reentry');
  }
- function onChange(e){if(e.target.id==='sim-show-zones'){s.showZones=e.target.checked;render();}if(e.target.id==='sim-block-sofas'){s.blocked=e.target.checked?['SOFA_A','SOFA_B','SOFA_C']:[];createRun('initial',true);}if(e.target.id==='sim-seed'){s.seed=Number(e.target.value)>>>0;createRun('initial',true);}}
+ function onChange(e){if(e.target.id==='sim-show-zones'){s.showZones=e.target.checked;render();}if(e.target.id==='sim-block-sofas'){s.blocked=e.target.checked?['SOFA_A','SOFA_B','SOFA_C']:[];createRun('initial',true);}if(e.target.id==='sim-seed'){s.seed=Number(e.target.value)>>>0;createRun('initial',true,true);}}
  function down(e){if(e.target.matches('input,select,textarea')||disposed)return;const key=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)){e.preventDefault();if(!keys.has(key)&&!e.repeat){const dx=key==='d'||key==='arrowright'?7:key==='a'||key==='arrowleft'?-7:0,dy=key==='s'||key==='arrowdown'?7:key==='w'||key==='arrowup'?-7:0;movePlayer(dx,dy);}keys.add(key);}if(key==='e'){e.preventDefault();const near=nearest();if(near){selectedChar=near.id;render();}}if(key===' '&&e.target===document.body){e.preventDefault();play();}}
  function up(e){keys.delete(e.key.toLowerCase());}
  function blur(){keys.clear();}
