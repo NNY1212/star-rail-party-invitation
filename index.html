@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#272522"><meta name="description" content="파티 칸 캐릭터 초대 UI — 선택, 교류 단계, 대화 해금과 보상을 직접 확인하는 프로토타입">
+<meta name="theme-color" content="#272522"><meta name="description" content="파티 칸 캐릭터 초대 UI — 초대, 만남 횟수, 다섯 챕터와 휴대폰 케이스를 확인하는 프로토타입">
 <title>파티 칸 · 캐릭터 초대</title>
 <style>@charset "UTF-8";
 :root{color-scheme:dark;--cream:#eee8d9;--paper:#e6e1d5;--gold:#c9b47b;--goldlight:#e4d29d;--ink:#2c2b29;--muted:#a8a49c;--line:rgba(203,184,130,.3);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-synthesis:none}
@@ -20,58 +20,64 @@
 @media(max-width:420px){.stage-tab{padding:10px 6px}.stage-top b{font-size:13px}.stage-top svg{width:12px;height:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* Invitation information is a single, non-interactive reading surface. */
-.reading-panel{display:flex;flex-direction:column;gap:12px;overflow:hidden!important;padding:26px 30px 22px}
-.reading-panel .detail-info{max-width:calc(100% - 220px);min-height:115px;padding:0}
-.reading-panel .section-overline{margin-bottom:7px;font-size:10px}
-.reading-panel .name-line{gap:10px;margin-bottom:10px}
-.reading-panel .character-name{font-size:34px}
-.reading-panel .character-description{font-size:14px;line-height:1.7;margin:8px 0 0;max-width:550px}
-.reading-panel .invitation-status{border:0;background:none;padding:0;font-size:12px}
-.reading-panel .faction{font-size:13px}
-.reading-panel .photo-stack{width:190px;top:30px;right:21px}
-.reading-panel .polaroid{padding:8px 8px 28px}
-.reading-panel .polaroid img{height:170px}
-.reading-panel .photo-caption{font-size:7px;letter-spacing:1px;bottom:9px}
-.reading-panel .progress-block{max-width:calc(100% - 220px);margin:0;flex:none}
-.reading-panel .progress-head{margin-bottom:9px}
-.reading-panel .progress-foot{margin-top:7px;font-size:12px}
-.daily-status{margin:9px 0 0;display:flex;gap:7px;align-items:center;color:#b3ac9c;font-size:12px;line-height:1.5}
-.daily-status svg{width:14px;height:14px}
-.daily-status.completed{color:#bfceb3}
-.reading-records{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:3px}
-.reading-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 0 10px;border-bottom:1px solid #c4b38450;flex:none}
-.reading-heading h3{font-size:17px;font-weight:500;letter-spacing:1px;margin:0;color:#e9dec6}
-.reading-heading>span{font-size:11px;color:#969082}
-.stage-ledger{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;flex:1;min-height:0}
-.ledger-row{display:grid;grid-template-columns:108px minmax(0,1fr) 60px;align-items:center;gap:16px;border-bottom:1px solid #c4b38426;padding:9px 0;flex:1;min-height:0}
-.ledger-level{align-self:center}
-.ledger-level strong{font-size:23px;color:#d5c395;font-weight:500;line-height:1.2;display:block}
-.ledger-level strong small{font-size:13px;margin-left:5px;color:#b4aa93}
-.ledger-level>span{font-size:12px;color:#c1b49a;display:block;margin-top:5px}
-.ledger-content{min-width:0}
-.ledger-status{display:flex;align-items:center;gap:5px;font-size:11px;color:#aab89d;line-height:1.4}
-.ledger-status svg{width:12px;height:12px;flex:none}
-.ledger-titles{margin:5px 0 0;display:flex;flex-wrap:wrap;gap:4px 17px;font-size:14px;line-height:1.6;color:#e2dac9}
-.ledger-titles>span{white-space:nowrap}
-.ledger-titles small{font-size:10px;margin-left:8px;color:#999386}
-.ledger-titles small.unread{color:#d1bd87}
-.ledger-row.locked .ledger-level strong,.ledger-row.locked .ledger-level strong small{color:#8f8b81}
-.ledger-row.locked .ledger-level>span,.ledger-row.locked .ledger-titles{color:#9d988c}
-.ledger-row.locked .ledger-status{color:#a19885}
-.ledger-reward{display:flex;align-items:center;flex-direction:column;gap:5px;justify-self:center}
-.ledger-reward .reward-icon{width:31px;height:31px;border:0;background:transparent;border-radius:0}
-.ledger-reward .reward-icon svg{width:24px;height:24px}
-.ledger-reward .reward-amount{font-size:10px;bottom:-1px;right:-4px}
-.ledger-reward>span{font-size:10px;white-space:nowrap;color:#b5a98b}
-.ledger-row.locked .ledger-reward{opacity:.5}
-.reading-footnote{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;font-size:11px;color:#b6a789;flex:none}
-@media(min-width:1600px){.reading-panel{padding:35px 40px 28px;gap:20px}.reading-panel .detail-info{min-height:140px;max-width:calc(100% - 280px)}.reading-panel .character-name{font-size:43px}.reading-panel .character-description{font-size:15px}.reading-panel .photo-stack{width:235px;right:26px;top:32px}.reading-panel .polaroid img{height:210px}.reading-panel .progress-block{max-width:calc(100% - 280px)}.reading-heading h3{font-size:20px}.reading-heading>span,.reading-footnote{font-size:13px}.ledger-row{grid-template-columns:135px minmax(0,1fr) 72px;gap:22px;padding:12px 0}.ledger-level strong{font-size:28px}.ledger-level>span{font-size:14px}.ledger-status{font-size:13px}.ledger-titles{font-size:16px;gap:5px 24px}.ledger-titles small,.ledger-reward>span{font-size:12px}.ledger-reward .reward-icon{width:36px;height:36px}.daily-status{font-size:14px}}
-@media(min-width:901px) and (max-height:760px){.reading-panel{padding:20px 26px 16px;gap:9px}.reading-panel .detail-info{min-height:103px}.reading-panel .character-name{font-size:30px}.reading-panel .name-line{margin-bottom:6px}.reading-panel .character-description{font-size:13px;line-height:1.6}.reading-panel .section-overline{margin-bottom:5px}.reading-panel .photo-stack{width:166px;top:24px}.reading-panel .polaroid img{height:144px}.reading-panel .detail-info,.reading-panel .progress-block{max-width:calc(100% - 190px)}.reading-panel .progress-head{margin-bottom:7px}.daily-status{margin-top:6px}.reading-heading{padding-bottom:8px}.reading-heading h3{font-size:16px}.ledger-row{grid-template-columns:90px minmax(0,1fr) 51px;gap:12px;padding:6px 0}.ledger-level strong{font-size:21px}.ledger-level>span{font-size:11px;margin-top:3px}.ledger-titles{font-size:12px;gap:0 12px;margin-top:3px}.ledger-titles small{font-size:9px;margin-left:5px}.ledger-status{font-size:10px}.ledger-reward{gap:2px}.ledger-reward .reward-icon{width:27px;height:27px}.reading-footnote{padding-top:7px;font-size:10px}}
-@media(min-width:901px) and (max-width:1200px){.reading-panel{padding-left:22px;padding-right:22px}.reading-panel .detail-info,.reading-panel .progress-block{max-width:calc(100% - 170px)}.reading-panel .photo-stack{width:150px;right:14px}.reading-panel .polaroid img{height:138px}.ledger-row{grid-template-columns:80px minmax(0,1fr) 45px;gap:9px}.ledger-titles>span{white-space:normal}.ledger-titles small{white-space:nowrap}.reading-heading>span{display:none}}
-@media(max-width:900px){.shell{height:100dvh;min-height:0;padding:12px 0 20px}.topbar{height:56px;flex:none}.workspace{grid-template-columns:190px minmax(0,1fr);min-height:0;flex:1;gap:12px}.roster-panel{padding:17px 12px 12px}.footer-bar{flex:none;min-height:80px;padding-top:12px;grid-template-columns:190px 1fr;background:none;border:0;backdrop-filter:none;position:static}.reading-panel{padding:20px 18px 15px;gap:10px}.reading-panel .detail-info{max-width:calc(100% - 115px);min-height:115px}.reading-panel .character-name{font-size:26px}.reading-panel .character-description{font-size:12px}.reading-panel .photo-stack{width:110px;top:30px;right:12px}.reading-panel .polaroid img{height:120px}.reading-panel .progress-block{max-width:100%}.ledger-row{grid-template-columns:65px minmax(0,1fr) 39px;gap:9px;padding:5px 0}.ledger-level strong{font-size:20px}.ledger-level>span{font-size:10px;line-height:1.4}.ledger-status{font-size:10px}.ledger-titles{font-size:12px;gap:2px 8px}.ledger-titles>span{white-space:normal}.ledger-titles small{font-size:9px;white-space:nowrap}.reading-heading>span{display:none}.ledger-reward>span{font-size:9px}.reading-footnote{font-size:10px}.asset-credit{position:fixed;bottom:4px;margin:0;left:3%;font-size:8px}}
-@media(max-width:650px){.shell{padding:10px 12px 18px}.topbar{height:48px}.workspace{display:grid;grid-template-columns:74px minmax(0,1fr);gap:9px}.roster-panel{max-height:none;min-height:0;padding:12px 9px;border-radius:10px}.roster-heading{margin:0 0 7px}.roster-heading:before,.roster-heading:after{display:none}.roster-heading h1{font-size:11px;white-space:normal;text-align:center;line-height:1.5}.inventory-caption{font-size:9px;justify-content:center;padding-top:7px;margin-bottom:4px}.inventory-caption b{display:none}.character-grid{grid-template-columns:1fr;max-height:none;min-height:0;gap:12px;padding:6px 5px 8px 1px}.roster-bottom{padding-top:8px;margin-top:6px}.filter-button{padding:6px;justify-content:center;font-size:0;width:100%}.filter-button svg{width:17px;height:17px}.grid-hint{display:none}.portrait{width:100%}.selection-number{font-size:9px}.reading-panel{min-height:0;padding:18px 13px 12px;gap:10px}.reading-panel .detail-info{max-width:100%;min-height:0}.reading-panel .section-overline{font-size:8px;letter-spacing:1.5px;margin-bottom:6px}.reading-panel .character-name{font-size:27px}.reading-panel .name-line{gap:5px;margin-bottom:7px}.reading-panel .invitation-status{font-size:9px}.reading-panel .faction{font-size:11px}.reading-panel .character-description{font-size:11px;line-height:1.6;margin-top:8px}.reading-panel .photo-stack{display:none}.reading-panel .progress-block{max-width:100%}.reading-panel .progress-head{margin-bottom:7px}.reading-panel .current-stage{font-size:13px}.reading-panel .progress-points strong{font-size:18px}.reading-panel .progress-foot,.daily-status{font-size:10px}.daily-status{margin-top:7px}.reading-heading h3{font-size:14px}.reading-heading{padding-bottom:8px}.ledger-row{grid-template-columns:37px minmax(0,1fr) 31px;gap:8px;padding:6px 0}.ledger-level strong{font-size:19px}.ledger-level strong small{font-size:9px;margin-left:2px}.ledger-level>span{display:none}.ledger-status{font-size:9px;line-height:1.5;gap:4px}.ledger-status svg{width:10px;height:10px}.ledger-titles{font-size:11px;line-height:1.5;display:block;margin-top:4px}.ledger-titles>span{display:block}.ledger-titles small{font-size:8px;margin-left:4px}.ledger-reward .reward-icon{width:23px;height:23px}.ledger-reward .reward-icon svg{width:20px;height:20px}.ledger-reward .reward-amount{font-size:8px}.ledger-reward>span{font-size:8px}.reading-footnote{font-size:9px;padding-top:8px}.reading-footnote .wallet{display:none}.footer-bar{display:block;min-height:73px;padding:12px 0 0}.footer-content{gap:10px}.slot{width:40px;height:40px}.invitation-slots{gap:7px}.confirmation{min-width:110px}.confirm-button{padding:10px 20px;font-size:14px}.save-hint{font-size:8px;max-width:118px;line-height:1.5;text-align:center}.asset-credit{display:none}}
-@media(max-width:420px){.slot{width:35px;height:35px}.invitation-slots{gap:5px}.confirmation{min-width:100px}.reading-panel .character-name{font-size:24px}.reading-panel .invitation-status{font-size:8px}.reading-panel .character-description{font-size:10px}.reading-panel{padding-left:11px;padding-right:11px}.ledger-row{gap:6px}.ledger-level strong{font-size:17px}.ledger-titles{font-size:10px}.ledger-titles small{font-size:8px}}
+/* Five chapters, a meeting record, and one keepsake. No progress meter. */
+.journal-panel{display:flex;flex-direction:column;gap:14px;padding:28px 32px 24px;overflow:hidden!important}
+.journal-profile{max-width:calc(100% - 215px);flex:none}
+.journal-profile .section-overline{font-size:10px;letter-spacing:2.5px;margin:0 0 8px;color:#a99f88}
+.journal-name{display:flex;align-items:baseline;gap:14px;min-width:0;margin-bottom:8px}
+.journal-name h2{font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-1.2px;margin:0;color:#f0e9d9}
+.journal-name>span{font-size:11px;white-space:nowrap;color:#b4a990}
+.journal-faction{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.4;color:#c9b78a}
+.journal-faction svg{width:13px;height:13px}
+.journal-description{font-size:13px;line-height:1.7;color:#b6b1a6;margin:8px 0 0;max-width:620px}
+.meeting-summary{display:flex;align-items:baseline;gap:12px;margin-top:16px;flex-wrap:wrap;row-gap:3px}
+.meeting-summary>span:first-child{font-size:14px;color:#e4d8be;letter-spacing:.2px}
+.meeting-summary strong{font-size:29px;line-height:1.2;font-weight:500;color:#e8d19b;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.meeting-summary strong small{font-size:14px;margin-left:5px;color:#c0b396}
+.meeting-summary .next-meeting{font-size:12px;color:#aaa18e}
+.meeting-status{font-size:11px;line-height:1.5;display:flex;align-items:center;gap:6px;color:#aaa498;margin:8px 0 0}
+.meeting-status svg{width:13px;height:13px;flex:none}
+.meeting-status.already{color:#b1bca3}.meeting-status.limit{color:#c2ac85}
+.journal-panel .photo-stack{width:183px;top:31px;right:25px}
+.journal-panel .polaroid{padding:8px 8px 29px}
+.journal-panel .polaroid img{height:152px;object-fit:cover}
+.journal-panel .photo-caption{font-size:7px;letter-spacing:1px;bottom:10px}
+.chapter-section{flex:1;min-height:0;display:flex;flex-direction:column}
+.chapter-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:none;padding:0 0 12px;border-bottom:1px solid #b8a47965}
+.chapter-heading h3{margin:0;font-size:17px;font-weight:500;color:#e4d8be;letter-spacing:.5px}
+.chapter-heading>span{font-size:11px;color:#a69e8a;font-variant-numeric:tabular-nums}
+.chapter-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;flex:1;min-height:0}
+.chapter-row{display:grid;grid-template-columns:36px minmax(0,1fr) 155px;gap:16px;align-items:center;flex:1;min-height:46px;border-bottom:1px solid #a89b7c2b;padding:9px 0}
+.chapter-number{font-size:19px;font-weight:400;letter-spacing:1px;color:#b8a16b;font-variant-numeric:tabular-nums;align-self:center}
+.chapter-title{display:flex;flex-direction:column;gap:5px;min-width:0}
+.chapter-title strong{font-size:15px;font-weight:500;line-height:1.35;color:#e4dece;white-space:nowrap}
+.chapter-title>span{font-size:11px;line-height:1.4;color:#a29a8a;white-space:nowrap}
+.chapter-condition{display:flex;flex-direction:column;gap:5px;text-align:right;align-items:flex-end}
+.chapter-condition>span{font-size:13px;line-height:1.35;color:#b8ac93}
+.chapter-condition small{display:flex;align-items:center;gap:5px;font-size:11px;line-height:1.4;color:#a69b84;white-space:nowrap}
+.chapter-condition svg{width:12px;height:12px}
+.chapter-row.recorded .chapter-condition small{color:#b6bda8}
+.chapter-row.unrecorded .chapter-number{color:#797568}
+.chapter-row.unrecorded .chapter-title strong{color:#b4afa3}
+.chapter-row.unrecorded .chapter-title>span{color:#8e897c}
+.keepsake{display:flex;align-items:center;gap:13px;flex:none;min-height:58px;padding-top:1px}
+.case-art{width:38px;height:50px;display:grid;place-items:center;color:var(--accent);flex:none;opacity:.7}
+.case-art svg{width:30px;height:40px;filter:drop-shadow(0 0 8px #bdc9df22)}
+.case-art.owned{opacity:1}
+.keepsake-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.keepsake-copy>span{font-size:10px;color:#ac9c78;letter-spacing:.5px}
+.keepsake-copy strong{font-size:13px;font-weight:400;line-height:1.4;color:#cfc1a4}
+.keepsake-state{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:11px;color:#9d9584;white-space:nowrap}
+.keepsake-state svg{width:13px;height:13px}.keepsake-state.owned{color:#c9b981}
+.footer-note b{color:#e1c88e;font-weight:500}
+.lab-result{padding:12px;background:#15191e;border-left:2px solid #b69b62;color:#e0d3b6!important;line-height:1.8!important}
+.veil{z-index:60}.modal{max-height:90dvh;overflow-y:auto}
+@media(min-width:1600px){.journal-panel{padding:36px 42px 28px;gap:20px}.journal-profile{max-width:calc(100% - 285px)}.journal-name h2{font-size:43px}.journal-name>span{font-size:13px}.journal-faction{font-size:14px}.journal-description{font-size:15px;line-height:1.8;max-width:760px}.meeting-summary{margin-top:22px;gap:16px}.meeting-summary>span:first-child{font-size:17px}.meeting-summary strong{font-size:37px}.meeting-summary strong small{font-size:17px}.meeting-summary .next-meeting,.meeting-status{font-size:13px}.journal-panel .photo-stack{width:232px;top:36px;right:31px}.journal-panel .polaroid img{height:205px}.journal-panel .photo-caption{font-size:8px;letter-spacing:1.5px}.chapter-heading{padding-bottom:15px}.chapter-heading h3{font-size:21px}.chapter-heading>span{font-size:13px}.chapter-row{grid-template-columns:46px minmax(0,1fr) 205px;gap:23px;min-height:61px;padding:13px 0}.chapter-number{font-size:24px}.chapter-title{gap:7px}.chapter-title strong{font-size:19px}.chapter-title>span{font-size:13px}.chapter-condition>span{font-size:15px}.chapter-condition small{font-size:13px}.keepsake{min-height:65px;gap:16px}.case-art{width:44px;height:56px}.case-art svg{width:35px;height:48px}.keepsake-copy>span{font-size:12px}.keepsake-copy strong{font-size:16px}.keepsake-state{font-size:13px}}
+@media(min-width:901px) and (max-height:800px){.journal-panel{padding:20px 26px 17px;gap:10px}.journal-profile{max-width:calc(100% - 185px)}.journal-profile .section-overline{font-size:9px;margin-bottom:5px}.journal-name{margin-bottom:6px;gap:11px}.journal-name h2{font-size:29px}.journal-faction{font-size:12px}.journal-description{font-size:12px;line-height:1.6;margin-top:6px}.meeting-summary{margin-top:11px;gap:10px}.meeting-summary>span:first-child{font-size:13px}.meeting-summary strong{font-size:26px}.meeting-summary .next-meeting{font-size:11px}.meeting-status{font-size:10px;margin-top:5px}.journal-panel .photo-stack{width:155px;top:24px;right:22px}.journal-panel .polaroid img{height:126px}.chapter-heading{padding-bottom:9px}.chapter-heading h3{font-size:15px}.chapter-heading>span{font-size:10px}.chapter-row{grid-template-columns:30px minmax(0,1fr) 145px;gap:13px;min-height:41px;padding:6px 0}.chapter-number{font-size:17px}.chapter-title{gap:3px}.chapter-title strong{font-size:13px}.chapter-title>span{font-size:10px}.chapter-condition{gap:3px}.chapter-condition>span{font-size:11px}.chapter-condition small{font-size:10px}.keepsake{min-height:45px;gap:10px}.case-art{width:30px;height:40px}.case-art svg{width:26px;height:35px}.keepsake-copy{gap:3px}.keepsake-copy>span{font-size:9px}.keepsake-copy strong{font-size:12px}.keepsake-state{font-size:10px}}
+@media(min-width:901px) and (max-width:1200px){.journal-panel{padding-left:22px;padding-right:22px}.journal-profile{max-width:calc(100% - 150px)}.journal-panel .photo-stack{width:135px;right:14px}.journal-panel .polaroid img{height:125px}.chapter-row{grid-template-columns:28px minmax(0,1fr) 128px;gap:12px}.chapter-title strong{font-size:13px}.chapter-title>span{font-size:10px}.keepsake-state{font-size:10px}.journal-name h2{font-size:29px}.meeting-summary .next-meeting{font-size:10px}}
+@media(max-width:900px){.shell{height:100dvh;min-height:0;padding:12px 0 20px}.topbar{height:56px;flex:none}.workspace{grid-template-columns:185px minmax(0,1fr);min-height:0;flex:1;gap:12px}.roster-panel{padding:17px 12px 12px}.footer-bar{flex:none;min-height:80px;padding-top:12px;grid-template-columns:185px 1fr;background:none;border:0;backdrop-filter:none;position:static}.journal-panel{padding:20px 18px 15px;gap:11px}.journal-profile{max-width:calc(100% - 115px)}.journal-name{gap:6px;flex-wrap:wrap;margin-bottom:7px}.journal-name h2{font-size:27px}.journal-name>span{font-size:9px}.journal-faction{font-size:11px}.journal-description{font-size:11px;line-height:1.6}.meeting-summary{gap:7px;margin-top:11px}.meeting-summary>span:first-child{font-size:12px}.meeting-summary strong{font-size:24px}.meeting-summary strong small{font-size:12px}.meeting-summary .next-meeting{font-size:10px}.meeting-status{font-size:10px}.journal-panel .photo-stack{width:102px;top:37px;right:12px}.journal-panel .polaroid img{height:115px}.journal-panel .polaroid{padding:6px 6px 26px}.chapter-heading h3{font-size:15px}.chapter-heading>span{font-size:10px}.chapter-row{grid-template-columns:23px minmax(0,1fr) 102px;gap:8px;padding:7px 0;min-height:42px}.chapter-number{font-size:15px}.chapter-title strong{font-size:12px}.chapter-title>span{font-size:10px}.chapter-condition>span{font-size:11px}.chapter-condition small{font-size:9px}.keepsake{min-height:43px;gap:8px}.case-art{width:26px;height:36px}.case-art svg{width:25px;height:34px}.keepsake-copy>span{font-size:9px}.keepsake-copy strong{font-size:11px}.keepsake-state{font-size:9px}.asset-credit{position:fixed;bottom:4px;left:3%;font-size:8px}}
+@media(max-width:650px){.shell{padding:10px 12px 18px}.topbar{height:48px}.workspace{display:grid;grid-template-columns:67px minmax(0,1fr);gap:8px}.roster-panel{max-height:none;min-height:0;padding:12px 8px;border-radius:10px}.roster-heading{margin:0 0 7px}.roster-heading:before,.roster-heading:after{display:none}.roster-heading h1{font-size:10px;white-space:normal;text-align:center;line-height:1.5}.inventory-caption{font-size:9px;justify-content:center;padding-top:7px;margin-bottom:4px}.inventory-caption b{display:none}.character-grid{grid-template-columns:1fr;max-height:none;min-height:0;gap:12px;padding:6px 5px 8px 1px}.roster-bottom{padding-top:8px;margin-top:6px}.filter-button{padding:6px;justify-content:center;font-size:0;width:100%}.filter-button svg{width:17px;height:17px}.grid-hint{display:none}.portrait{width:100%}.selection-number{font-size:9px}.journal-panel{padding:18px 12px 12px;gap:12px;min-height:0}.journal-profile{max-width:100%}.journal-profile .section-overline{font-size:8px;margin-bottom:6px}.journal-name h2{font-size:25px}.journal-name>span{font-size:9px}.journal-description{font-size:10px}.journal-panel .photo-stack{display:none}.meeting-summary{gap:6px;margin-top:12px}.meeting-summary>span:first-child{font-size:11px}.meeting-summary strong{font-size:23px}.meeting-summary .next-meeting{font-size:9px;flex-basis:100%}.meeting-status{font-size:9px;align-items:flex-start;line-height:1.6;margin-top:6px}.meeting-status svg{margin-top:2px;width:11px}.chapter-heading{padding-bottom:10px}.chapter-heading h3{font-size:13px}.chapter-heading>span{font-size:9px}.chapter-row{grid-template-columns:19px minmax(0,1fr) 69px;gap:6px;min-height:42px;padding:6px 0}.chapter-number{font-size:13px;letter-spacing:0}.chapter-title strong{font-size:10px;white-space:normal}.chapter-title>span{font-size:8px;white-space:normal}.chapter-condition>span{font-size:9px}.chapter-condition small{font-size:8px;white-space:normal;text-align:right;line-height:1.5}.chapter-condition svg{width:10px;height:10px;flex:none}.keepsake{gap:6px;min-height:50px;flex-wrap:wrap}.case-art{width:23px;height:33px}.case-art svg{width:22px;height:31px}.keepsake-copy>span{font-size:8px}.keepsake-copy strong{font-size:10px}.keepsake-state{font-size:8px;gap:3px}.keepsake-state svg{width:10px}.footer-bar{display:block;min-height:73px;padding:12px 0 0}.footer-content{gap:10px}.slot{width:40px;height:40px}.invitation-slots{gap:7px}.confirmation{min-width:110px}.confirm-button{padding:10px 20px;font-size:14px}.save-hint{font-size:8px;max-width:118px;line-height:1.5;text-align:center}.asset-credit{display:none}}
+@media(max-width:420px){.slot{width:35px;height:35px}.invitation-slots{gap:5px}.confirmation{min-width:100px}.journal-panel{padding-left:10px;padding-right:10px}.chapter-row{grid-template-columns:16px minmax(0,1fr) 61px;gap:5px}}
 </style>
 
 </head>
@@ -107,58 +113,74 @@ record('danhengil','단항·음월','IMBIBITOR LUNAE','은하열차','또 다른
 record('jingliu','경류','JINGLIU','선주','서늘한 기운을 품은 검객. 조용한 창가에 오래도록 머뭅니다.','#abc5e0')
 ];
 const STAGES=[
- {level:1,threshold:0,name:'첫 번째 인사',subtitle:'처음 건넨 한마디',reward:10,titles:['열차에 온 것을 환영해']},
- {level:2,threshold:50,name:'익숙한 방문',subtitle:'조금 더 길어진 이야기',reward:10,titles:['별이 보이는 자리','요즘의 작은 관심사']},
- {level:3,threshold:120,name:'느긋한 시간',subtitle:'서두르지 않아도 괜찮아',reward:10,titles:['잠시 쉬어 가는 이유','여행 중의 기억']},
- {level:4,threshold:200,name:'오래 남을 이야기',subtitle:'다음에도 이곳에서',reward:10,titles:['함께 바라본 별바다','다음 방문의 약속']}
+ {level:1,threshold:0,name:'처음 건넨 인사',topic:'열차에 온 것을 환영해',condition:'첫 초대'},
+ {level:2,threshold:5,name:'별이 보이는 자리',topic:'창밖의 풍경에 관하여',condition:'5번째 만남'},
+ {level:3,threshold:10,name:'여행 속 작은 이야기',topic:'여정에서 마주친 일상',condition:'10번째 만남'},
+ {level:4,threshold:15,name:'잠시 쉬어 가는 시간',topic:'쉼표 사이에 남은 생각',condition:'15번째 만남'},
+ {level:5,threshold:20,name:'다음에도 이 자리에서',topic:'함께한 시간을 기념하며',condition:'20번째 만남'}
 ];
 const getCharacter=id=>CHARACTERS.find(c=>c.id===id)||CHARACTERS[0];
-const levelFor=points=>STAGES.filter(s=>points>=s.threshold).length;
-function dialogueLines(c,stage,index=0){
- const intro={phainon:'창밖이 이렇게 평온할 줄은 몰랐어. 오늘은 조금 천천히 바라봐도 되겠지.',silverwolf:'접속 상태는 괜찮네. 잠깐 쉬었다가 다음 판을 시작할까?',kafka:'서두를 것 없어. 가끔은 아무 계획 없이 이야기를 나눠도 좋잖아.',blade:'…잠시 머무를 뿐이다. 자리는 방해하지 않겠다.',sam:'이렇게 앉아서 별을 보는 시간, 생각보다 좋네.',himeko:'마침 커피를 내리려던 참이야. 잠깐 쉬었다 가겠니?',danheng:'이곳에서 보낸 시간도 기록해 두면 좋겠군.',danhengil:'잠깐 쉬어 가자. 다음 여정도 함께할 테니까.'};
- return [{speaker:c.name,text:intro[c.id]||'이곳에 있으니 여정이 조금 다르게 느껴지네. 잠시 함께 쉬어 가도 좋을 것 같아.'},{speaker:'개척자',text:index?'그 이야기는 조금 더 듣고 싶어.':'편하게 쉬어. 언제든 다시 와도 좋아.'},{speaker:c.name,text:stage>=3?'그럼 다음에 왔을 때도 이 풍경을 함께 볼 수 있겠네.':'응. 오늘은 창밖을 조금 더 보고 갈게.'}];
-}
+const levelFor=meetings=>STAGES.filter(s=>meetings>=s.threshold).length;
 
-const STORAGE_KEY='party-car-prototype-v1';
+const STORAGE_KEY='party-car-meetings-v3';
 const DEFAULT_IDS=['phainon','hyacine','aglaea','castorice'];
-function todayKey(){return new Date().toLocaleDateString('en-CA');}
-function createState(){
- const progress={};
- CHARACTERS.forEach((c,i)=>{if(progress[c.entity])return;const points=[75,0,135,45,220,20,110,50,0,30][i%10];progress[c.entity]={points,read:points>=50?['1-0']:[],claimed:points>=50?[1]:[],daily: i===2?todayKey():null};});
- return {schema:1,saved:[...DEFAULT_IDS],day:todayKey(),progress,wallet:0};
-}
-function normalizeState(raw){
- const base=createState();if(!raw||raw.schema!==1)return base;
- const entities=new Set();base.saved=Array.isArray(raw.saved)?raw.saved.filter(id=>{const c=CHARACTERS.find(c=>c.id===id);if(!c||entities.has(c.entity))return false;entities.add(c.entity);return true;}).slice(0,5):base.saved;
- if(typeof raw.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(raw.day))base.day=raw.day;
- base.wallet=Math.max(0,Number(raw.wallet)||0);
- for(const c of CHARACTERS){const p=raw.progress?.[c.entity];if(p)base.progress[c.entity]={points:Math.max(0,Math.min(9999,Number(p.points)||0)),read:Array.isArray(p.read)?p.read.filter(x=>typeof x==='string'):[],claimed:Array.isArray(p.claimed)?p.claimed.filter(x=>[1,2,3,4].includes(x)):[],daily:typeof p.daily==='string'?p.daily:null};}
- return base;
+const gameDay=(clock=new Date().toISOString())=>new Date(new Date(clock).getTime()+4*3600000).toISOString().slice(0,10);
+function createState(clock=new Date().toISOString()){
+ const progress={},day=gameDay(clock);
+ CHARACTERS.forEach((c,i)=>{if(progress[c.entity])return;const meetings=[7,0,14,4,0,19,9,2,20,3][i%10],invited=meetings>0||DEFAULT_IDS.includes(c.id);progress[c.entity]={meetings,introduced:invited,chapters:invited?STAGES.filter(s=>s.threshold<=meetings).map(s=>s.level):[],lastDay:null,caseOwned:meetings>=20};});
+ return {schema:3,saved:[...DEFAULT_IDS],clock,simulation:false,day,dailyEntities:[],progress,lastResult:null};
 }
 const progressFor=(state,id)=>state.progress[getCharacter(id).entity];
+function syncDay(state,clock){
+ if(clock)state.clock=clock;else if(!state.simulation)state.clock=new Date().toISOString();
+ const day=gameDay(state.clock);if(day!==state.day){state.day=day;state.dailyEntities=[];}return day;
+}
+function normalizeState(raw){
+ const base=createState();if(!raw||raw.schema!==3)return base;
+ const entities=new Set();base.saved=Array.isArray(raw.saved)?raw.saved.filter(id=>{const c=CHARACTERS.find(c=>c.id===id);if(!c||entities.has(c.entity))return false;entities.add(c.entity);return true;}).slice(0,5):base.saved;
+ if(!base.saved.length)base.saved=[DEFAULT_IDS[0]];
+ if(typeof raw.clock==='string'&&Number.isFinite(Date.parse(raw.clock)))base.clock=raw.clock;
+ base.simulation=raw.simulation===true;base.day=gameDay(base.clock);
+ base.dailyEntities=[...new Set(Array.isArray(raw.dailyEntities)?raw.dailyEntities:[])].filter(e=>Object.hasOwn(base.progress,e)).slice(0,5);
+ for(const c of CHARACTERS){const p=raw.progress?.[c.entity];if(p)base.progress[c.entity]={meetings:Math.max(0,Math.floor(Number(p.meetings)||0)),introduced:p.introduced===true,chapters:[...new Set(Array.isArray(p.chapters)?p.chapters:[])].filter(n=>[1,2,3,4,5].includes(n)),lastDay:typeof p.lastDay==='string'?p.lastDay:null,caseOwned:p.caseOwned===true};}
+ for(const id of base.saved){const p=progressFor(base,id);p.introduced=true;if(!p.chapters.includes(1))p.chapters.unshift(1);}
+ syncDay(base);return base;
+}
 function toggleInvitation(draft,id){
  const c=getCharacter(id);if(draft.includes(id))return {ids:draft.filter(x=>x!==id),type:'removed'};
- const same=draft.findIndex(x=>getCharacter(x).entity===c.entity);
- if(same>=0){const ids=[...draft];ids[same]=id;return {ids,type:'replaced'};}
- if(draft.length>=5)return {ids:[...draft],type:'full'};
- return {ids:[...draft,id],type:'added'};
+ const same=draft.findIndex(x=>getCharacter(x).entity===c.entity);if(same>=0){const ids=[...draft];ids[same]=id;return {ids,type:'replaced'};}
+ if(draft.length>=5)return {ids:[...draft],type:'full'};return {ids:[...draft,id],type:'added'};
 }
 const isDirty=(draft,saved)=>draft.length!==saved.length||draft.some((id,i)=>saved[i]!==id);
 function applyInvitation(state,draft){
- const unique=new Set();if(draft.length>5||draft.some(id=>!CHARACTERS.some(c=>c.id===id)))return false;
- for(const id of draft){const key=getCharacter(id).entity;if(unique.has(key))return false;unique.add(key);}
- state.saved=[...draft];return true;
+ const unique=new Set();if(draft.length<1||draft.length>5||draft.some(id=>!CHARACTERS.some(c=>c.id===id)))return {ok:false,introductions:[]};
+ for(const id of draft){const entity=getCharacter(id).entity;if(unique.has(entity))return {ok:false,introductions:[]};unique.add(entity);}
+ const introductions=[];for(const id of draft){const p=progressFor(state,id);if(!p.introduced){p.introduced=true;p.chapters.push(1);introductions.push(id);}}
+ state.saved=[...draft];return {ok:true,introductions};
 }
-function finishDaily(state,id){const p=progressFor(state,id);if(p.daily===state.day)return {awarded:false,points:p.points};p.daily=state.day;p.points+=30;return {awarded:true,points:p.points};}
-function claimReward(state,id,level){const stage=STAGES[level-1];const p=progressFor(state,id);if(!stage||p.points<stage.threshold||p.claimed.includes(level))return false;p.claimed.push(level);state.wallet+=stage.reward;return true;}
-function markRead(state,id,level,index){const p=progressFor(state,id),stage=STAGES[level-1];if(!stage||index<0||index>=stage.titles.length||p.points<stage.threshold)return false;const key=`${level}-${index}`;if(!p.read.includes(key))p.read.push(key);return true;}
-function setProgress(state,id,points){const p=progressFor(state,id);p.points=Math.max(0,Math.min(9999,Number(points)||0));return levelFor(p.points);}
-function advanceDay(state){const d=new Date(state.day+'T12:00:00');d.setDate(d.getDate()+1);state.day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function talkStatus(state,id,{visitor=false}={}){
+ syncDay(state);const entity=getCharacter(id).entity,p=progressFor(state,id);
+ if(visitor)return 'visitor';if(!state.saved.some(x=>getCharacter(x).entity===entity))return 'not-invited';
+ if(p.lastDay===state.day)return 'already';if(state.dailyEntities.length>=5)return 'limit';return 'available';
+}
+function finishDaily(state,id,options={}){
+ const status=talkStatus(state,id,options),p=progressFor(state,id);let result;
+ if(status!=='available')result={id,awarded:false,kind:'daily',reason:status,meetings:p.meetings,chapter:null};
+ else {p.meetings++;p.lastDay=state.day;state.dailyEntities.push(getCharacter(id).entity);const chapter=STAGES.find(s=>s.level>1&&s.threshold===p.meetings&&!p.chapters.includes(s.level));if(chapter)p.chapters.push(chapter.level);if(chapter?.level===5)p.caseOwned=true;result={id,awarded:true,kind:chapter?'chapter':'daily',reason:'recorded',meetings:p.meetings,chapter:chapter?.level??null};}
+ state.lastResult=result;return result;
+}
+function setMeetings(state,id,value){
+ const p=progressFor(state,id);p.meetings=Math.max(0,Math.floor(Number(value)||0));p.introduced=true;p.chapters=STAGES.filter(s=>s.threshold<=p.meetings).map(s=>s.level);p.caseOwned=p.meetings>=20;p.lastDay=null;state.dailyEntities=state.dailyEntities.filter(e=>e!==getCharacter(id).entity);return levelFor(p.meetings);
+}
+function advanceDay(state){state.simulation=true;state.clock=new Date(new Date(state.clock).getTime()+86400000).toISOString();syncDay(state);}
+function setResetClock(state,after){
+ state.simulation=true;const calendar=new Date(new Date(state.clock).getTime()+9*3600000).toISOString().slice(0,10);state.clock=new Date(`${calendar}T${after?'05:00':'04:59'}:00+09:00`).toISOString();syncDay(state);
+}
 
 
 const $=s=>document.querySelector(s);
 let state;try{state=normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY)));}catch{state=createState();}
-let draft=[...state.saved],focusId='phainon',viewLevel=levelFor(progressFor(state,focusId).points),screen='invite',labOpen=false,modal=null,dialogue=null;
+let draft=[...state.saved],focusId='phainon',screen='invite',labOpen=false,modal=null,visitorMode=false;
 let filter={search:'',faction:'전체',selectedOnly:false},clickToggles=true,toastTimer,busy=false;
 const icon=(name,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${({star:'<path d="m12 2 2.8 6.3L22 12l-7.2 2.3L12 22l-2.8-7.7L2 12l7.2-3.7Z"/><path d="m12 7 1.3 3.7L17 12l-3.7 1.3L12 17l-1.3-3.7L7 12l3.7-1.3Z"/>',chat:'<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-5 3v-6.5a7.5 7.5 0 0 1 0-8A8 8 0 0 1 9.5 4h3a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M7 10h8M7 14h5"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m5 5 14 14M19 5 5 19"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',filter:'<path d="M3 4h18l-7 8v7l-4 2v-9Z"/>',gift:'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9V6h20v3M12 6v15M12 6C5 6 5 1 8 2s4 4 4 4ZM12 6c7 0 7-5 4-4s-4 4-4 4Z"/>',settings:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#252526"/><circle cx="16" cy="17" r="3" fill="#252526"/>',book:'<path d="M3 4h7a3 3 0 0 1 3 3v15a4 4 0 0 0-4-3H3ZM21 4h-5a3 3 0 0 0-3 3v15a4 4 0 0 1 4-3h4ZM6 8h3M6 12h3M17 8h1M17 12h1"/>',plus:'<path d="M12 5v14M5 12h14"/>',diamond:'<path d="m12 2 7 7-7 13L5 9Z" fill="#bad2ee" stroke="#e7effa"/><path d="M5 9h14M12 2v20M5 9l7 5 7-5" stroke="#6c92c0"/>',person:'<circle cx="12" cy="7" r="4"/><path d="M4 22a8 8 0 0 1 16 0"/>'})[name]||''}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -167,6 +189,7 @@ function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
 function toast(text){clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').classList.add('visible');toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),2700);}
 function filteredCharacters(){return CHARACTERS.filter(c=>(!filter.search||(`${c.name} ${c.en} ${c.faction}`).toLowerCase().includes(filter.search.toLowerCase()))&&(filter.faction==='전체'||c.faction===filter.faction)&&(!filter.selectedOnly||draft.includes(c.id)));}
 function render(){
+ syncDay(state);
  const scroll=$('.character-grid')?.scrollTop||0;
  $('#app').innerHTML=`<main class="shell"><header class="topbar"><div class="brand"><div class="brand-emblem">✧</div><div><div class="eyebrow">ASTRAL EXPRESS</div><div class="brand-title">파티 칸 <span class="test-badge">UI PROTOTYPE</span></div></div></div><div class="header-actions"><button class="plain-button lab-trigger" data-action="lab" aria-label="테스트 도구 열기">${icon('settings')}테스트 도구</button><button class="plain-button" data-action="rules" aria-label="규칙 설명">${icon('info')}<span class="rules-label">규칙 설명</span></button>${screen==='invite'?`<button class="close-button" data-action="close-ui" aria-label="초대 화면 닫기">${icon('close')}</button>`:''}</div></header>${screen==='invite'?renderInvite():renderLounge()}<div class="asset-credit">CHARACTER ART · <a href="https://starrailstation.com/en/characters" target="_blank" rel="noopener noreferrer">Star Rail Station</a> / HoYoverse · 비공식 UI 프로토타입</div></main>`;
  if($('.character-grid'))$('.character-grid').scrollTop=scroll;
@@ -174,30 +197,30 @@ function render(){
 }
 function renderInvite(){
  const list=filteredCharacters();
- return `<div class="workspace"><aside class="roster-panel" aria-label="보유 캐릭터 목록"><div class="roster-heading"><h1>캐릭터 리스트</h1></div><div class="inventory-caption"><b>보유 ${CHARACTERS.length}명 · 표시 ${list.length}명</b><span>선택 <strong id="selection-count">${draft.length}</strong> / 5</span></div><div class="character-grid" role="group" aria-label="캐릭터 선택">${list.length?list.map(c=>`<button class="character-button ${draft.includes(c.id)?'chosen':''} ${c.id===focusId?'focused':''}" data-action="character" data-id="${c.id}" aria-label="${c.name} 정보${draft.includes(c.id)?' · 선택됨':''}" aria-pressed="${draft.includes(c.id)}">${draft.includes(c.id)?`<span class="selection-number">${draft.indexOf(c.id)+1}</span>`:''}<span class="portrait">${img(c.avatar,c.name)}</span><span class="char-label">${c.name}</span></button>`).join(''):'<div class="empty-results">일치하는 캐릭터가 없습니다.<br>필터 조건을 확인해 주세요.</div>'}</div><div class="roster-bottom"><button class="filter-button ${filter.search||filter.faction!=='전체'||filter.selectedOnly?'active':''}" data-action="filter">${icon('filter')}필터링</button><span class="grid-hint">캐릭터를 눌러 선택·해제</span></div></aside>${renderDetail()}</div><footer class="footer-bar"><div class="footer-note"><span>초대하고 싶은 캐릭터를 선택하세요.</span><br>선택한 구성은 확인 후 적용됩니다.</div><div class="footer-content"><div class="invitation-slots" aria-label="초대할 캐릭터">${Array.from({length:5},(_,i)=>{const c=draft[i]?getCharacter(draft[i]):null;return c?`<div class="slot ${c.id===focusId?'focused':''}"><button data-action="focus" data-id="${c.id}" aria-label="${c.name} 정보만 보기" style="padding:0;background:none;width:100%;height:100%;border-radius:50%">${img(c.avatar,c.name)}</button><button class="slot-remove" data-action="remove" data-id="${c.id}" aria-label="${c.name} 초대 해제">×</button></div>`:`<button class="slot empty" data-action="empty-slot" aria-label="빈 초대 자리 ${i+1}">${icon('person')}</button>`;}).join('')}</div><div class="confirmation"><button class="confirm-button" data-action="apply" ${!isDirty(draft,state.saved)||busy?'disabled':''}>확인</button><span class="save-hint ${isDirty(draft,state.saved)?'dirty':''}">${isDirty(draft,state.saved)?'변경한 구성이 아직 적용되지 않았습니다':'현재 초대 구성과 같습니다'}</span></div></div></footer>`;
+ return `<div class="workspace"><aside class="roster-panel" aria-label="보유 캐릭터 목록"><div class="roster-heading"><h1>캐릭터 리스트</h1></div><div class="inventory-caption"><b>보유 ${CHARACTERS.length}명 · 표시 ${list.length}명</b><span>선택 <strong id="selection-count">${draft.length}</strong> / 5</span></div><div class="character-grid" role="group" aria-label="캐릭터 선택">${list.length?list.map(c=>`<button class="character-button ${draft.includes(c.id)?'chosen':''} ${c.id===focusId?'focused':''}" data-action="character" data-id="${c.id}" aria-label="${c.name} 정보${draft.includes(c.id)?' · 선택됨':''}" aria-pressed="${draft.includes(c.id)}">${draft.includes(c.id)?`<span class="selection-number">${draft.indexOf(c.id)+1}</span>`:''}<span class="portrait">${img(c.avatar,c.name)}</span><span class="char-label">${c.name}</span></button>`).join(''):'<div class="empty-results">일치하는 캐릭터가 없습니다.<br>필터 조건을 확인해 주세요.</div>'}</div><div class="roster-bottom"><button class="filter-button ${filter.search||filter.faction!=='전체'||filter.selectedOnly?'active':''}" data-action="filter">${icon('filter')}필터링</button><span class="grid-hint">캐릭터를 눌러 선택·해제</span></div></aside>${renderDetail()}</div><footer class="footer-bar"><div class="footer-note"><span>오늘의 만남 기록 <b>${state.dailyEntities.length}</b> / 5명</span><br>매일 오전 5시에 새로 기록할 수 있습니다.</div><div class="footer-content"><div class="invitation-slots" aria-label="초대할 캐릭터">${Array.from({length:5},(_,i)=>{const c=draft[i]?getCharacter(draft[i]):null;return c?`<div class="slot ${c.id===focusId?'focused':''}"><button data-action="focus" data-id="${c.id}" aria-label="${c.name} 정보만 보기" style="padding:0;background:none;width:100%;height:100%;border-radius:50%">${img(c.avatar,c.name)}</button><button class="slot-remove" data-action="remove" data-id="${c.id}" aria-label="${c.name} 초대 해제">×</button></div>`:`<button class="slot empty" data-action="empty-slot" aria-label="빈 초대 자리 ${i+1}">${icon('person')}</button>`;}).join('')}</div><div class="confirmation"><button class="confirm-button" data-action="apply" ${!draft.length||!isDirty(draft,state.saved)||busy?'disabled':''}>확인</button><span class="save-hint ${isDirty(draft,state.saved)?'dirty':''}">${!draft.length?'초대할 캐릭터를 1명 이상 선택하세요':isDirty(draft,state.saved)?'확인을 누르면 초대 구성이 적용됩니다':'현재 초대 구성과 같습니다'}</span></div></div></footer>`;
 }
+const phoneIcon=()=>`<svg viewBox="0 0 32 42" fill="none" aria-hidden="true"><rect x="5" y="2" width="22" height="38" rx="5" stroke="currentColor" stroke-width="1.5"/><path d="M12 6h8M13 36h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="m16 13 2.2 6 5.8 2-5.8 2-2.2 6-2.2-6-5.8-2 5.8-2Z" fill="currentColor" fill-opacity=".55"/></svg>`;
 function renderDetail(){
- const c=getCharacter(focusId),p=progressFor(state,c.id),current=levelFor(p.points),next=STAGES[current],completed=p.daily===state.day;
- const pct=next?Math.min(100,p.points/next.threshold*100):100;
- return `<section class="details-panel reading-panel" aria-label="${c.name} 교류 정보" style="--accent:${c.color}">
- <div class="detail-info"><div class="section-overline">CHARACTER PROFILE</div><div class="name-line"><h2 class="character-name">${c.name}</h2><span class="invitation-status ${draft.includes(c.id)?'':'unselected'}">${draft.includes(c.id)?'초대 선택 중':'선택하지 않음'}</span></div><div class="faction">${icon('star')}${c.faction}</div><p class="character-description">${c.desc}</p></div>
+ const c=getCharacter(focusId),p=progressFor(state,c.id),next=STAGES.find(s=>s.threshold>p.meetings),status=talkStatus(state,c.id,{visitor:visitorMode});
+ const statusText={available:'오늘의 만남을 기록할 수 있습니다.',already:'오늘은 이미 만남을 기록했습니다. 다시 대화할 수 있습니다.',limit:'오늘 5명과의 만남 기록 완료 · 일상 대화만 가능합니다.',visitor:'친구 파티 칸에서는 일상 대화만 가능합니다.','not-invited':'초대 구성을 적용한 뒤 만남을 기록할 수 있습니다.'}[status];
+ return `<section class="details-panel journal-panel" aria-label="${c.name} 만남 기록" style="--accent:${c.color}">
+ <header class="journal-profile"><div class="section-overline">GUEST RECORD</div><div class="journal-name"><h2>${c.name}</h2><span>${draft.includes(c.id)?'초대 선택 중':'미선택'}</span></div><div class="journal-faction">${icon('star')}${c.faction}</div><p class="journal-description">${c.desc}</p><div class="meeting-summary"><span>함께 나눈 만남</span><strong>${p.meetings}<small>회</small></strong><span class="next-meeting">${next?`다음 이야기까지 ${next.threshold-p.meetings}번의 만남`:'다섯 챕터의 이야기를 모두 기록했습니다'}</span></div><p class="meeting-status ${status}">${icon(status==='already'?'check':'chat')}${statusText}</p></header>
  <div class="photo-stack" aria-hidden="true"><div class="paperclip"></div><div class="polaroid">${img(c.art,'')}<div class="photo-caption"><span>MEMORIES ON THE EXPRESS</span><span>✧</span></div></div></div>
- <div class="progress-block"><div class="progress-head"><span class="current-stage">교류 ${current}단계</span><span class="progress-points"><strong>${p.points}</strong><span> / ${next?next.threshold:'MAX'}</span></span></div><div class="progress-track" role="progressbar" aria-label="다음 교류 단계까지 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-foot"><span>${next?`다음 단계까지 ${next.threshold-p.points} 포인트`:'모든 단계 해금 완료'}</span></div><p class="daily-status ${completed?'completed':''}">${icon(completed?'check':'chat')}${completed?'오늘은 이미 대화를 나누었습니다.':'오늘은 아직 대화를 나누지 않았습니다.'}</p></div>
- <div class="reading-records"><div class="reading-heading"><h3>교류 기록</h3><span>단계별 대화 · 해금 조건 · 보상</span></div><ol class="stage-ledger">${STAGES.map(stage=>{
- const open=p.points>=stage.threshold,claimed=p.claimed.includes(stage.level);
- return `<li class="ledger-row ${open?'unlocked':'locked'} ${current===stage.level?'current':''}"><div class="ledger-level"><strong>${stage.level}<small>단계</small></strong><span>${stage.name}</span></div><div class="ledger-content"><div class="ledger-status">${icon(open?'check':'lock')}<span>${open?'해금 완료':`교류 ${stage.level}단계 · 누적 ${stage.threshold} 포인트 도달 시 해금`}</span></div><p class="ledger-titles">${stage.titles.map((title,i)=>`<span>${title}${open?`<small class="${p.read.includes(`${stage.level}-${i}`)?'seen':'unread'}">${p.read.includes(`${stage.level}-${i}`)?'확인 완료':'미확인'}</small>`:''}</span>`).join('')}</p></div><div class="ledger-reward"><div class="reward-icon" aria-label="성옥 ${stage.reward}">${icon('diamond')}<span class="reward-amount">×${stage.reward}</span></div><span>${claimed?'수령 완료':open?'수령 가능':'미해금'}</span></div></li>`;
- }).join('')}</ol><div class="reading-footnote"><span>${next?`다음 해금: ${next.level}단계 대화 ${next.titles.length}종`:'모든 단계의 대화가 해금되었습니다.'}</span><span class="wallet">${icon('diamond')}획득 ${state.wallet}</span></div></div></section>`;
+ <section class="chapter-section" aria-label="챕터 기록"><div class="chapter-heading"><h3>함께한 이야기</h3><span>${p.chapters.length} / 5 챕터 기록</span></div><ol class="chapter-list">${STAGES.map(stage=>{const done=p.chapters.includes(stage.level),remaining=stage.threshold-p.meetings;return `<li class="chapter-row ${done?'recorded':'unrecorded'}"><span class="chapter-number">${String(stage.level).padStart(2,'0')}</span><div class="chapter-title"><strong>${stage.name}</strong><span>${stage.topic}</span></div><div class="chapter-condition"><span>${stage.condition}</span><small>${done?`${icon('check')}기록됨`:stage.level===1?'초대 시 첫 인사':remaining>0?`${remaining}회 더 만나면 열립니다`:'해당 만남의 첫 대화에서 열립니다'}</small></div></li>`;}).join('')}</ol></section>
+ <footer class="keepsake"><div class="case-art ${p.caseOwned?'owned':''}">${phoneIcon()}</div><div class="keepsake-copy"><span>20번째 만남의 기념</span><strong>${c.name} 전용 휴대폰 케이스</strong></div><span class="keepsake-state ${p.caseOwned?'owned':''}">${p.caseOwned?`${icon('check')}획득 완료`:`${icon('lock')}마지막 챕터에서 획득`}</span></footer></section>`;
 }
 function renderLounge(){return `<section class="lounge"><div class="lounge-kicker">PARTY CAR</div><h1>당신의 파티 칸</h1><p>마지막으로 적용한 캐릭터들이 머물고 있습니다.<br>단말기를 열어 초대 구성을 변경해 보세요.</p><div class="lounge-guests">${state.saved.length?state.saved.map(id=>{const c=getCharacter(id);return `<div class="lounge-guest">${img(c.avatar,c.name)}<span>${c.name}</span></div>`;}).join(''):'<p>아직 초대한 캐릭터가 없습니다.</p>'}</div><button class="cream-button" data-action="reopen">초대 단말기 열기</button><p class="small-line">현재 화면은 초대 구성이 저장되는 흐름을 확인하는 간단한 미리보기입니다.</p></section>`;}
 function showModal(html,wide=false){$('#modal-root').innerHTML=`<div class="veil"><section class="modal ${wide?'wide':''}" role="dialog" aria-modal="true"><button class="modal-close" data-action="modal-close" aria-label="창 닫기">×</button>${html}</section></div>`;setTimeout(()=>$('.modal button')?.focus(),0);}
-function hideModal(){modal=null;dialogue=null;$('#modal-root').innerHTML='';}
-function showRules(){modal='rules';showModal(`<div class="meta">PARTY CAR · INVITATION</div><h2>초대 안내</h2><ul><li>보유한 캐릭터를 최대 5명까지 초대할 수 있습니다.</li><li>목록에서 다시 누르면 선택이 해제됩니다.</li><li>같은 인물의 다른 형태를 고르면 기존 형태가 교체됩니다.</li><li>확인을 눌러야 구성이 적용됩니다. 닫으면 편집 내용은 취소됩니다.</li><li>교류 기록에서 모든 단계의 대화·해금 조건·보상을 한 번에 확인할 수 있습니다.</li><li>교류 상대와 숨겨진 조합은 이 화면에 표시하지 않습니다.</li></ul><p class="small-line">테스트 도구에서 단계별 상태와 날짜를 바꿔 볼 수 있습니다. 포인트 기준·보상·소개·대사는 시연용 예시이며 실제 게임 기능이나 확정된 설정이 아닙니다.</p><div class="modal-actions"><button class="cream-button" data-action="modal-close">확인</button></div>`);}
+function hideModal(){modal=null;$('#modal-root').innerHTML='';}
+function showRules(){modal='rules';showModal(`<div class="meta">PARTY CAR · INVITATION</div><h2>초대와 만남 안내</h2><ul><li>보유 캐릭터를 1~5명 초대합니다. 동일 인물의 다른 형태는 교체됩니다.</li><li>확인을 눌러야 초대 구성이 적용됩니다. 닫으면 편집이 취소됩니다.</li><li>첫 초대 인사는 한 번만 기록되며 만남 횟수에는 포함하지 않습니다.</li><li>내 파티 칸에서 개별 대화를 나눈 날마다 만남이 1회 쌓입니다.</li><li>캐릭터별 하루 1회, 전체 하루 최대 5명까지 기록됩니다. 오전 5시에 초기화됩니다.</li><li>한도를 채운 뒤에도 일상 대화는 가능합니다. 만남과 챕터는 쌓이지 않습니다.</li><li>5·10·15·20번째 만남의 첫 대화에서 해당 챕터가 나옵니다. 같은 날 다시 대화하면 일상 대화입니다.</li><li>친구 파티 칸에서는 일상 대화만 가능합니다.</li><li>교체·해제·미방문으로 기존 기록이 사라지지 않습니다.</li><li>20번째 만남의 마지막 챕터에서 전용 휴대폰 케이스를 받습니다.</li></ul><p class="small-line">대화 주제와 케이스 도안은 시연용입니다. 테스트 도구에서 대화·날짜·만남 횟수를 바꿀 수 있습니다.</p><div class="modal-actions"><button class="cream-button" data-action="modal-close">확인</button></div>`,true);}
 function showFilter(){modal='filter';const factions=['전체',...new Set(CHARACTERS.map(c=>c.faction))];showModal(`<div class="meta">CHARACTER LIST</div><h2>캐릭터 필터</h2><div class="filter-form"><label><span class="field-label">이름 또는 소속 검색</span><input id="character-search" class="text-input" placeholder="캐릭터 이름을 입력하세요" value="${esc(filter.search)}"></label><div><span class="field-label">소속</span><div class="filter-chips">${factions.map(f=>`<button class="chip ${filter.faction===f?'selected':''}" data-action="faction" data-faction="${esc(f)}">${f}</button>`).join('')}</div></div><label class="toggle-label"><input type="checkbox" id="selected-only" ${filter.selectedOnly?'checked':''}>현재 선택한 캐릭터만 표시</label></div><div class="modal-actions"><button class="ghost-button" data-action="filter-reset">초기화</button><button class="cream-button" data-action="filter-apply">적용</button></div>`);}
-function renderLab(){const c=getCharacter(focusId),p=progressFor(state,c.id);$('#lab-root').innerHTML=`<div class="lab-overlay" data-action="lab-close"></div><aside class="lab-panel" role="dialog" aria-modal="true" aria-label="테스트 도구"><button class="modal-close" data-action="lab-close" aria-label="테스트 도구 닫기">×</button><h2>테스트 도구</h2><p>잠금·해금·미확인·보상 상태를 빠르게 바꿔보세요.<br>이 값들은 브라우저에만 저장됩니다.</p><div class="lab-current">${img(c.avatar,c.name)}<span>${c.name} <small style="color:#8e948e">현재 확인 중</small></span></div><div class="lab-facts"><span>교류 단계 <strong>${levelFor(p.points)} / 4</strong></span><span>포인트 <strong>${p.points}</strong></span><span>오늘 교류 <strong>${p.daily===state.day?'완료':'가능'}</strong></span><span>테스트 날짜 <strong>${state.day.slice(5)}</strong></span></div><section class="lab-section"><h3>상태 바로 보기</h3><div class="lab-button-grid"><button class="lab-button" data-action="preset" data-preset="first">처음 방문</button><button class="lab-button" data-action="preset" data-preset="near">2단계 직전</button><button class="lab-button" data-action="preset" data-preset="done">오늘 교류 완료</button><button class="lab-button" data-action="preset" data-preset="reward">미수령 보상</button><button class="lab-button" data-action="preset" data-preset="all">모두 완료</button><button class="lab-button" data-action="preset" data-preset="locked">4단계 잠금 보기</button></div></section><section class="lab-section"><h3>교류 포인트</h3><div class="lab-inline"><input id="point-input" type="number" class="text-input" min="0" max="9999" aria-label="교류 포인트 설정" value="${p.points}"><button class="lab-button" data-action="set-points">설정</button></div><div class="lab-button-grid" style="margin-top:9px"><button class="lab-button" data-action="add-points" data-points="10">+10 포인트</button><button class="lab-button" data-action="add-points" data-points="50">+50 포인트</button></div><p>단계 기준: 0 / 50 / 120 / 200 포인트<br>인사 포인트: 캐릭터별 하루 1회 +30<br>단계 보상: 각 성옥 10개 · 모두 임시 값</p></section><section class="lab-section"><h3>진행 동작 시뮬레이션</h3><div class="lab-button-grid"><button class="lab-button" data-action="simulate-daily">오늘 대화 완료 처리</button><button class="lab-button" data-action="simulate-claims">해금 보상 수령 처리</button></div></section><section class="lab-section"><h3>날짜와 데이터</h3><div class="lab-button-grid"><button class="lab-button" data-action="next-day">다음 날로 이동</button><button class="lab-button" data-action="reset-demo">전체 초기화</button></div><p>날짜를 바꾸면 오늘의 교류 상태만 바뀝니다.<br>단계·대화 확인·보상 수령 기록은 유지됩니다.</p></section><section class="lab-section"><h3>목록 클릭 동작</h3><label class="toggle-label"><input id="click-toggle" type="checkbox" ${clickToggles?'checked':''}>캐릭터를 누르면 초대 선택도 변경</label><p>끄면 목록을 눌러도 정보만 바뀝니다.<br>선택과 정보 탐색의 사용감을 비교할 수 있습니다.</p></section><div class="lab-footer">캐릭터 소개와 대화는 UI 확인을 위한 예시 문안입니다.<br>상대 캐릭터·숨겨진 조합은 공개하지 않습니다.<br>공식 게임과 연동되지 않습니다.</div></aside>`;}
+function resultText(result){if(!result)return '아직 대화를 시험하지 않았습니다.';const name=getCharacter(result.id).name;if(result.awarded)return result.chapter?`${name} · ${result.meetings}번째 만남 / 챕터 ${result.chapter}${result.chapter===5?' / 휴대폰 케이스 획득':''}`:`${name} · ${result.meetings}번째 만남 / 일상 대화`;return `${name} · 일상 대화 / ${{already:'오늘 이미 기록함',limit:'하루 5명 한도 완료',visitor:'친구 파티 칸','not-invited':'현재 초대되지 않음'}[result.reason]}`;}
+function renderLab(){const c=getCharacter(focusId),p=progressFor(state,c.id);$('#lab-root').innerHTML=`<div class="lab-overlay" data-action="lab-close"></div><aside class="lab-panel" role="dialog" aria-modal="true" aria-label="테스트 도구"><button class="modal-close" data-action="lab-close" aria-label="테스트 도구 닫기">×</button><h2>테스트 도구</h2><p>실제 대화 대신 완료 처리를 시험합니다.<br>초대 화면의 정보는 클릭하거나 팝업을 열지 않습니다.</p><div class="lab-current">${img(c.avatar,c.name)}<span>${c.name} · 만남 ${p.meetings}회</span></div><div class="lab-facts"><span>오늘 기록 <strong>${state.dailyEntities.length} / 5명</strong></span><span>기록일 <strong>${state.day.slice(5)}</strong></span></div><section class="lab-section"><h3>대화 시뮬레이션</h3><label class="toggle-label"><input type="checkbox" id="visitor-mode" ${visitorMode?'checked':''}>친구 파티 칸에서 대화</label><button class="lab-button" style="width:100%;margin-top:12px" data-action="simulate-daily">현재 캐릭터와 대화 완료</button><p class="lab-result" role="status">${resultText(state.lastResult)}</p></section><section class="lab-section"><h3>상태 바로 보기</h3><div class="lab-button-grid"><button class="lab-button" data-action="preset" data-preset="first">첫 초대 · 0회</button><button class="lab-button" data-action="preset" data-preset="near">챕터 직전 · 4회</button><button class="lab-button" data-action="preset" data-preset="done">오늘 기록 완료</button><button class="lab-button" data-action="preset" data-preset="limit">오늘 5명 한도 완료</button><button class="lab-button" data-action="preset" data-preset="final">최종 직전 · 19회</button><button class="lab-button" data-action="preset" data-preset="all">최종 기록 · 20회</button></div></section><section class="lab-section"><h3>만남 횟수 설정</h3><div class="lab-inline"><input id="meeting-input" type="number" min="0" class="text-input" aria-label="만남 횟수 설정" value="${p.meetings}"><button class="lab-button" data-action="set-meetings">설정</button></div><p>테스트 설정은 챕터 기록도 해당 횟수에 맞춥니다.<br>실제 누적은 대화 완료로만 진행됩니다.</p></section><section class="lab-section"><h3>초기화 시각 확인</h3><div class="lab-button-grid"><button class="lab-button" data-action="before-reset">오전 4:59</button><button class="lab-button" data-action="after-reset">오전 5:00</button><button class="lab-button" data-action="next-day">다음 날로 이동</button><button class="lab-button" data-action="real-clock">현재 시각으로 복귀</button></div><p>테스트 시각 ${new Date(new Date(state.clock).getTime()+9*3600000).toISOString().slice(0,16).replace('T',' ')}<br>오전 5시에 오늘의 5명 한도만 초기화됩니다.</p></section><section class="lab-section"><h3>테스트 초기화</h3><button class="lab-button" data-action="reset-demo">전체 초기화</button><p>이전 포인트 버전과 별도의 테스트 데이터를 사용합니다.</p></section></aside>`;}
 function toggle(id){const result=toggleInvitation(draft,id);draft=result.ids;if(result.type==='full')toast('최대 5명까지 초대할 수 있습니다.');if(result.type==='replaced')toast('동일 인물의 다른 형태로 교체했습니다.');}
-function focus(id){focusId=id;viewLevel=levelFor(progressFor(state,id).points);}
-async function apply(){if(busy||!isDirty(draft,state.saved))return;if(!applyInvitation(state,draft)){toast('초대 구성을 다시 확인해 주세요.');return;}busy=true;persist();$('#transition').classList.add('active');$('#transition').setAttribute('aria-hidden','false');await new Promise(resolve=>setTimeout(resolve,650));screen='lounge';busy=false;render();$('#transition').classList.remove('active');$('#transition').setAttribute('aria-hidden','true');toast('초대 구성이 적용되었습니다.');}
-function setPreset(kind){const p=progressFor(state,focusId);if(kind==='first'){p.points=0;p.daily=null;p.read=[];p.claimed=[];viewLevel=1;}if(kind==='near'){p.points=49;p.daily=null;p.read=['1-0'];p.claimed=[1];viewLevel=2;}if(kind==='done'){p.points=Math.max(p.points,75);p.daily=state.day;viewLevel=levelFor(p.points);}if(kind==='reward'){p.points=130;p.claimed=[1];p.read=['1-0'];p.daily=null;viewLevel=3;}if(kind==='all'){p.points=220;p.claimed=[1,2,3,4];p.read=STAGES.flatMap(s=>s.titles.map((_,i)=>`${s.level}-${i}`));p.daily=state.day;viewLevel=4;}if(kind==='locked'){p.points=75;p.claimed=[1];p.read=['1-0'];p.daily=null;viewLevel=4;}persist();render();}
+function focus(id){focusId=id;}
+async function apply(){if(busy||!isDirty(draft,state.saved))return;const result=applyInvitation(state,draft);if(!result.ok){toast('초대 구성을 다시 확인해 주세요.');return;}busy=true;persist();$('#transition').classList.add('active');$('#transition').setAttribute('aria-hidden','false');await new Promise(resolve=>setTimeout(resolve,650));screen='lounge';busy=false;render();$('#transition').classList.remove('active');$('#transition').setAttribute('aria-hidden','true');toast(result.introductions.length?`초대 완료 · ${result.introductions.length}명의 첫 인사를 기록했습니다.`:'초대 구성이 적용되었습니다.');}
+function setPreset(kind){const p=progressFor(state,focusId);if(['first','near','final','all','done'].includes(kind)){state.dailyEntities=[];Object.values(state.progress).forEach(record=>record.lastDay=null);}if(kind==='first')setMeetings(state,focusId,0);if(kind==='near')setMeetings(state,focusId,4);if(kind==='final')setMeetings(state,focusId,19);if(kind==='all')setMeetings(state,focusId,20);if(kind==='done'){p.lastDay=state.day;const e=getCharacter(focusId).entity;if(!state.dailyEntities.includes(e)&&state.dailyEntities.length<5)state.dailyEntities.push(e);}if(kind==='limit'){p.lastDay=null;state.dailyEntities=[...new Set(CHARACTERS.map(c=>c.entity))].filter(e=>e!==getCharacter(focusId).entity).slice(0,5);for(const e of state.dailyEntities)state.progress[e].lastDay=state.day;}state.lastResult=null;persist();render();}
+
 document.addEventListener('click',event=>{
  const b=event.target.closest('[data-action]');if(!b||b.disabled||busy)return;const action=b.dataset.action,id=b.dataset.id;
  if(action==='character'){focus(id);if(clickToggles)toggle(id);render();}
@@ -213,19 +236,19 @@ document.addEventListener('click',event=>{
  else if(action==='faction'){filter.search=$('#character-search').value;filter.selectedOnly=$('#selected-only').checked;filter.faction=b.dataset.faction;showFilter();}
  else if(action==='filter-reset'){filter={search:'',faction:'전체',selectedOnly:false};showFilter();}
  else if(action==='filter-apply'){filter.search=$('#character-search').value.trim();filter.selectedOnly=$('#selected-only').checked;hideModal();render();}
- else if(action==='claim'){if(claimReward(state,focusId,Number(b.dataset.level))){persist();render();toast('단계 달성 보상 · 성옥 ×10 획득');}}
  else if(action==='lab'){labOpen=true;renderLab();}
  else if(action==='lab-close'){labOpen=false;$('#lab-root').innerHTML='';}
  else if(action==='preset')setPreset(b.dataset.preset);
- else if(action==='add-points'){viewLevel=setProgress(state,focusId,progressFor(state,focusId).points+Number(b.dataset.points));persist();render();}
- else if(action==='set-points'){viewLevel=setProgress(state,focusId,$('#point-input').value);persist();render();}
- else if(action==='simulate-daily'){const result=finishDaily(state,focusId);persist();render();toast(result.awarded?'교류 포인트 +30 · 오늘의 대화 완료':'오늘의 교류 포인트는 이미 획득했습니다.');}
- else if(action==='simulate-claims'){let count=0;STAGES.forEach(stage=>{if(claimReward(state,focusId,stage.level))count++;});persist();render();toast(count?`${count}개 단계 보상 수령 완료`:'수령할 수 있는 보상이 없습니다.');}
- else if(action==='next-day'){advanceDay(state);persist();render();toast(`${state.day} · 다음 날로 이동했습니다.`);}
- else if(action==='reset-demo'){modal='reset';showModal(`<div class="meta">TEST DATA</div><h2>테스트 데이터를 초기화할까요?</h2><p>초대 구성, 교류 포인트, 대화 확인 및 보상 기록을 처음의 예시 상태로 되돌립니다.</p><div class="modal-actions"><button class="ghost-button" data-action="modal-close">취소</button><button class="cream-button" data-action="reset-confirm">초기화</button></div>`);}
- else if(action==='reset-confirm'){state=createState();draft=[...state.saved];focus('phainon');filter={search:'',faction:'전체',selectedOnly:false};screen='invite';persist();hideModal();render();toast('테스트 데이터를 초기화했습니다.');}
+ else if(action==='set-meetings'){setMeetings(state,focusId,$('#meeting-input').value);state.lastResult=null;persist();render();}
+ else if(action==='simulate-daily'){const result=finishDaily(state,focusId,{visitor:visitorMode});persist();render();toast(resultText(result));}
+ else if(action==='next-day'){advanceDay(state);persist();render();toast(`${state.day} · 새 만남을 기록할 수 있습니다.`);}
+ else if(action==='before-reset'||action==='after-reset'){setResetClock(state,action==='after-reset');persist();render();}
+ else if(action==='real-clock'){state.simulation=false;syncDay(state);persist();render();}
+ else if(action==='reset-demo'){modal='reset';showModal(`<div class="meta">TEST DATA</div><h2>테스트 데이터를 초기화할까요?</h2><p>초대 구성과 만남·챕터 기록을 처음의 예시 상태로 되돌립니다.</p><div class="modal-actions"><button class="ghost-button" data-action="modal-close">취소</button><button class="cream-button" data-action="reset-confirm">초기화</button></div>`);}
+ else if(action==='reset-confirm'){state=createState();draft=[...state.saved];focus('phainon');filter={search:'',faction:'전체',selectedOnly:false};screen='invite';visitorMode=false;persist();hideModal();render();toast('테스트 데이터를 초기화했습니다.');}
 });
-document.addEventListener('change',e=>{if(e.target.id==='click-toggle'){clickToggles=e.target.checked;toast(clickToggles?'목록 클릭으로 선택·해제합니다.':'목록 클릭은 정보만 표시합니다.');}});
+document.addEventListener('change',e=>{if(e.target.id==='visitor-mode'){visitorMode=e.target.checked;render();}});
+
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(modal){hideModal();}else if(labOpen){labOpen=false;$('#lab-root').innerHTML='';}else if(screen==='invite'&&!busy){draft=[...state.saved];screen='lounge';render();}}
  if(e.key==='Tab'){
@@ -233,5 +256,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 render();
+
+setInterval(()=>{const day=state.day;syncDay(state);if(day!==state.day){persist();render();}},30000);
 </script>
 </body></html>
